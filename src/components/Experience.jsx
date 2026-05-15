@@ -1,134 +1,139 @@
-import { motion } from 'framer-motion';
-import { experience } from '../data/resumeData';
-import { FiBriefcase, FiMapPin, FiCalendar } from 'react-icons/fi';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { experience, education } from '../data/resumeData';
 
-// Parse **highlight** and ==metric== markers into styled spans
-function renderBullet(text) {
-  const parts = [];
-  const regex = /\*\*(.+?)\*\*|==(.+?)==/g;
-  let lastIndex = 0;
-  let match;
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
 
-  while ((match = regex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
-    }
-    if (match[1]) {
-      parts.push(
-        <span key={match.index} className="exp-highlight">{match[1]}</span>
-      );
-    } else if (match[2]) {
-      parts.push(
-        <span key={match.index} className="exp-metric">{match[2]}</span>
-      );
-    }
-    lastIndex = regex.lastIndex;
-  }
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
-  }
-  return parts;
+function TimelineDot({ delay = 0 }) {
+  return (
+    <div className="relative flex-shrink-0">
+      <motion.div
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay, type: 'spring', stiffness: 300, damping: 15 }}
+        className="w-4 h-4 rounded-full bg-cyan-500 border-4 border-navy-900 z-10 relative"
+      />
+      <motion.div
+        animate={{ scale: [1, 1.8, 1], opacity: [0.4, 0, 0.4] }}
+        transition={{ duration: 2, repeat: Infinity, delay: delay + 0.5 }}
+        className="absolute inset-0 w-4 h-4 rounded-full bg-cyan-400"
+      />
+    </div>
+  );
+}
+
+function AnimatedTimelineLine() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 80%', 'end 20%'],
+  });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
+
+  return (
+    <div ref={ref} className="absolute left-[7px] top-0 bottom-0 w-0.5 bg-navy-700/50">
+      <motion.div
+        style={{ scaleY, transformOrigin: 'top' }}
+        className="w-full h-full bg-gradient-to-b from-cyan-500 to-emerald-500"
+      />
+    </div>
+  );
 }
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Section header */}
+    <section id="experience" className="py-28 relative">
+      <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
         >
-          <p className="section-heading">$ history --career</p>
-          <h2 className="section-title">Experience</h2>
-        </motion.div>
+          <motion.p variants={fadeInUp} className="text-sm font-mono text-cyan-400 mb-3 tracking-wider uppercase">
+            Career
+          </motion.p>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
+            Experience
+          </motion.h2>
+          <motion.p variants={fadeInUp} className="text-slate-400 max-w-2xl mb-16">
+            Progressive infrastructure roles — from automating CI/CD to leading platform engineering at scale.
+          </motion.p>
 
-        {/* Timeline */}
-        <div className="relative mt-12">
-          {/* Vertical line */}
-          <div className="timeline-line hidden md:block" />
+          {/* Timeline */}
+          <div className="relative pl-8">
+            <AnimatedTimelineLine />
+            {experience.map((exp, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="relative mb-12 last:mb-0"
+              >
+                <div className="absolute -left-8 top-1">
+                  <TimelineDot delay={i * 0.1} />
+                </div>
 
-          <div className="space-y-12">
-            {experience.map((exp, i) => {
-              const isLeft = i % 2 === 0;
-              return (
                 <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                  className={`relative flex flex-col md:flex-row ${
-                    isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
-                  } items-start md:items-center gap-8`}
+                  whileHover={{ borderColor: 'rgba(0, 240, 255, 0.2)' }}
+                  className="p-6 rounded-xl bg-navy-800/50 border border-navy-600/30 transition-colors duration-300"
                 >
-                  {/* Timeline dot */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-dark-900 z-10" />
-
-                  {/* Mobile timeline dot */}
-                  <div className="md:hidden absolute left-[20px] w-4 h-4 rounded-full bg-primary border-4 border-dark-900 z-10 top-0" />
-
-                  {/* Content card */}
-                  <div
-                    className={`w-full md:w-[calc(50%-2rem)] ${
-                      isLeft ? 'md:pr-0' : 'md:pl-0'
-                    } pl-10 md:pl-0`}
-                  >
-                    <div className="terminal-window glow-border">
-                      <div className="terminal-header">
-                        <span className="terminal-dot bg-red-500" />
-                        <span className="terminal-dot bg-yellow-500" />
-                        <span className="terminal-dot bg-green-500" />
-                        <span className="terminal-title">
-                          {exp.company.toLowerCase()}.log
-                        </span>
-                      </div>
-                      <div className="p-5">
-                        {/* Role */}
-                        <h3 className="text-lg font-bold text-white font-sans flex items-center gap-2">
-                          <FiBriefcase className="text-primary text-sm" />
-                          {exp.role}
-                        </h3>
-
-                        {/* Meta */}
-                        <div className="flex flex-wrap gap-3 mt-2 text-xs font-mono text-gray-500">
-                          <span className="flex items-center gap-1">
-                            <FiCalendar />
-                            {exp.period}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <FiMapPin />
-                            {exp.location}
-                          </span>
-                        </div>
-
-                        {/* Bullets */}
-                        <ul className="mt-4 space-y-2">
-                          {exp.bullets.map((bullet, j) => (
-                            <li
-                              key={j}
-                              className="text-sm text-gray-300 leading-relaxed flex gap-2"
-                            >
-                              <span className="text-primary mt-1 shrink-0">
-                                ▹
-                              </span>
-                              <span>{renderBullet(bullet)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                    <h3 className="text-lg font-heading font-bold text-white">{exp.role}</h3>
+                    <span className="text-sm text-cyan-400 font-mono">@ {exp.company}</span>
                   </div>
-
-                  {/* Spacer for the other side */}
-                  <div className="hidden md:block w-[calc(50%-2rem)]" />
+                  <p className="text-xs font-mono text-slate-500 mb-4">{exp.period} · {exp.location}</p>
+                  <ul className="space-y-2">
+                    {exp.highlights.map((h, j) => (
+                      <motion.li
+                        key={j}
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.1 + j * 0.05, duration: 0.3 }}
+                        className="text-sm text-slate-400 flex items-start gap-2"
+                      >
+                        <span className="text-cyan-500/50 mt-1 flex-shrink-0">▹</span>
+                        {h}
+                      </motion.li>
+                    ))}
+                  </ul>
+                  {exp.technologies && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {exp.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 text-xs font-mono rounded bg-navy-700/50 text-slate-500 border border-navy-600/30"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
-              );
-            })}
+              </motion.div>
+            ))}
           </div>
-        </div>
+
+          {/* Education */}
+          <motion.div variants={fadeInUp} className="mt-20">
+            <h3 className="text-xl font-heading font-bold text-white mb-6">Education</h3>
+            <motion.div
+              whileHover={{ borderColor: 'rgba(0, 240, 255, 0.2)' }}
+              className="p-5 rounded-xl bg-navy-800/50 border border-navy-600/30 transition-colors duration-300"
+            >
+              <h4 className="text-base font-heading font-semibold text-white">{education.degree}</h4>
+              <p className="text-sm text-cyan-400 font-mono">{education.institution}</p>
+              <p className="text-xs text-slate-500 font-mono mt-1">{education.period} · CGPA: {education.cgpa}</p>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

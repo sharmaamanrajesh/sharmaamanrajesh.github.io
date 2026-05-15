@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===== Base Styles ===== */
 * {
   margin: 0;
   padding: 0;
@@ -14,204 +13,55 @@ html {
 }
 
 body {
-  background-color: #0a0a0f;
-  color: #e4e4e7;
-  font-family: 'Inter', sans-serif;
+  background-color: #0a0e1a;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* Hide default cursor on desktop — custom cursor replaces it */
+/* Hide cursor on desktop — custom cursor replaces it */
 @media (pointer: fine) {
   *, *::before, *::after {
     cursor: none !important;
   }
 }
 
-/* ===== Custom Scrollbar ===== */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: #0a0e1a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #00ff41;
+  background: rgba(0, 240, 255, 0.25);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00d4ff;
+  background: rgba(0, 240, 255, 0.5);
 }
 
-/* ===== Selection ===== */
 ::selection {
-  background: rgba(0, 255, 65, 0.25);
-  color: #00ff41;
+  background: rgba(0, 240, 255, 0.15);
+  color: #00f0ff;
 }
 
-/* ===== Terminal Window Component ===== */
-@layer components {
-  .terminal-window {
-    @apply bg-dark-800 border border-dark-600 rounded-lg overflow-hidden;
-  }
-
-  .terminal-header {
-    @apply flex items-center gap-2 px-4 py-2.5 bg-dark-700 border-b border-dark-600;
-  }
-
-  .terminal-dot {
-    @apply w-3 h-3 rounded-full;
-  }
-
-  .terminal-title {
-    @apply ml-2 text-xs font-mono text-gray-500;
-  }
-
-  .terminal-body {
-    @apply p-5 font-mono text-sm leading-relaxed;
-  }
-
-  .section-heading {
-    @apply font-mono text-primary text-sm mb-2 tracking-wider;
-  }
-
-  .section-title {
-    @apply font-sans text-3xl md:text-4xl font-bold text-white mb-4;
-  }
-
-  .glow-border {
-    @apply border border-dark-600 hover:border-primary/50 transition-colors duration-300;
-    box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
-  }
-
-  .glow-border:hover {
-    box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
-  }
-}
-
-/* ===== Background Grid ===== */
-.bg-grid {
+/* Circuit-grid background */
+.bg-circuit-grid {
   background-image:
-    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
-/* ===== Scanline Overlay ===== */
-.scanline::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 255, 65, 0.015) 2px,
-    rgba(0, 255, 65, 0.015) 4px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ===== Animated Cursor ===== */
-.cursor-glow {
-  display: inline-block;
-  width: 3px;
-  height: 1.2em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: #00ff41;
-  border-radius: 1px;
-  animation: cursorPulse 1.2s ease-in-out infinite, cursorColorShift 4s ease-in-out infinite;
-  box-shadow:
-    0 0 4px #00ff41,
-    0 0 8px #00ff41,
-    0 0 16px rgba(0, 255, 65, 0.4),
-    0 0 32px rgba(0, 255, 65, 0.15);
-}
-
-@keyframes cursorPulse {
-  0%, 100% {
-    opacity: 1;
-    box-shadow:
-      0 0 4px #00ff41,
-      0 0 8px #00ff41,
-      0 0 16px rgba(0, 255, 65, 0.4),
-      0 0 32px rgba(0, 255, 65, 0.15);
-  }
-  50% {
-    opacity: 0;
-    box-shadow:
-      0 0 2px #00ff41,
-      0 0 4px rgba(0, 255, 65, 0.2);
-  }
-}
-
-@keyframes cursorColorShift {
-  0%, 100% { background: #00ff41; }
-  50% { background: #00d4ff; }
-}
-
-/* Legacy blink for boot sequence */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* ===== Experience Highlights ===== */
-.exp-highlight {
-  color: #00ff41;
-  font-weight: 600;
-}
-
-.exp-metric {
-  color: #00d4ff;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8em;
-  letter-spacing: 0.02em;
-}
-
-/* ===== Boot Sequence ===== */
-.boot-text {
-  font-family: 'JetBrains Mono', monospace;
-  color: #00ff41;
-}
-
-/* ===== Timeline ===== */
-.timeline-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    #00ff41 10%,
-    #00ff41 90%,
-    transparent
-  );
-  transform: translateX(-50%);
-}
-
-@media (max-width: 768px) {
-  .timeline-line {
-    left: 20px;
-  }
-}
-
-/* ===== Skill Tag ===== */
-.skill-tag {
-  @apply px-3 py-1.5 rounded font-mono text-xs bg-dark-700 border border-dark-600 text-gray-300;
-}
-
-/* ===== Gradient Text ===== */
-.gradient-text {
-  background: linear-gradient(135deg, #00ff41, #00d4ff);
+/* Gradient text — cyan to green */
+.text-gradient {
+  background: linear-gradient(135deg, #00f0ff 0%, #00ff41 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Shimmer animation for Impact hover cards */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }

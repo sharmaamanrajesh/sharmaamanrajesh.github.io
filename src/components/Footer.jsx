@@ -1,50 +1,34 @@
 import { personalInfo } from '../data/resumeData';
-import { FiGithub, FiLinkedin, FiCode } from 'react-icons/fi';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-dark-600 py-8 px-4">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Left */}
-        <p className="text-gray-600 text-sm font-mono">
-          <span className="text-primary">{'>'}</span> Built with React & Framer
-          Motion
+    <footer className="border-t border-navy-600/40/50 py-8">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-xs text-slate-600 font-mono">
+          {personalInfo.name} · {new Date().getFullYear()}
         </p>
-
-        {/* Center */}
-        <p className="text-gray-600 text-xs font-mono">
-          &copy; {new Date().getFullYear()} {personalInfo.name}. All rights
-          reserved.
-        </p>
-
-        {/* Right — social icons */}
-        <div className="flex gap-4">
+        <div className="flex items-center gap-6">
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-600 hover:text-primary transition-colors"
-            aria-label="GitHub"
+            className="text-xs text-slate-600 hover:text-slate-400 transition-colors"
           >
-            <FiGithub size={16} />
+            GitHub
           </a>
           <a
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-600 hover:text-primary transition-colors"
-            aria-label="LinkedIn"
+            className="text-xs text-slate-600 hover:text-slate-400 transition-colors"
           >
-            <FiLinkedin size={16} />
+            LinkedIn
           </a>
           <a
-            href={personalInfo.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-600 hover:text-primary transition-colors"
-            aria-label="LeetCode"
+            href={`mailto:${personalInfo.email}`}
+            className="text-xs text-slate-600 hover:text-slate-400 transition-colors"
           >
-            <FiCode size={16} />
+            Email
           </a>
         </div>
       </div>

@@ -1,131 +1,77 @@
 import { motion } from 'framer-motion';
 import { personalInfo } from '../data/resumeData';
-import {
-  FiGithub, FiLinkedin, FiMail, FiPhone, FiCode,
-} from 'react-icons/fi';
+import { FiMail, FiGithub, FiLinkedin, FiFileText } from 'react-icons/fi';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
 
 const socialLinks = [
-  {
-    name: 'GitHub',
-    icon: FiGithub,
-    href: personalInfo.github,
-    color: 'hover:text-white',
-  },
-  {
-    name: 'LinkedIn',
-    icon: FiLinkedin,
-    href: personalInfo.linkedin,
-    color: 'hover:text-blue-400',
-  },
-  {
-    name: 'LeetCode',
-    icon: FiCode,
-    href: personalInfo.leetcode,
-    color: 'hover:text-yellow-400',
-  },
-  {
-    name: 'Email',
-    icon: FiMail,
-    href: `mailto:${personalInfo.email}`,
-    color: 'hover:text-primary',
-  },
-  {
-    name: 'Phone',
-    icon: FiPhone,
-    href: `tel:${personalInfo.phone}`,
-    color: 'hover:text-secondary',
-  },
+  { icon: FiGithub, label: 'GitHub', url: personalInfo.github },
+  { icon: FiLinkedin, label: 'LinkedIn', url: personalInfo.linkedin },
+  { icon: FiFileText, label: 'Resume', url: personalInfo.resume },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-dark-800/50">
-      <div className="max-w-3xl mx-auto text-center">
-        {/* Section header */}
+    <section id="contact" className="py-28 relative">
+      <div className="max-w-3xl mx-auto px-6 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
         >
-          <p className="section-heading">$ ping aman --connect</p>
-          <h2 className="section-title">Get In Touch</h2>
-        </motion.div>
+          <motion.p variants={fadeInUp} className="text-sm font-mono text-cyan-400 mb-3 tracking-wider uppercase">
+            Get in Touch
+          </motion.p>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
+            Let&apos;s Connect
+          </motion.h2>
+          <motion.p variants={fadeInUp} className="text-slate-400 max-w-xl mx-auto mb-10">
+            Interested in discussing infrastructure at scale, platform engineering, or collaboration opportunities? I&apos;d love to hear from you.
+          </motion.p>
 
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-gray-400 text-base mt-4 mb-10 max-w-lg mx-auto"
-        >
-          I'm always open to discussing DevOps, cloud architecture, or
-          interesting opportunities. Feel free to reach out!
-        </motion.p>
+          {/* Email CTA */}
+          <motion.a
+            variants={fadeInUp}
+            href={`mailto:${personalInfo.email}`}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: '0 0 25px rgba(0, 240, 255, 0.3)',
+            }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500/10 to-emerald-500/10 border border-cyan-500/30 text-cyan-300 font-heading font-semibold hover:border-cyan-400/50 transition-colors duration-300 mb-12"
+          >
+            <FiMail className="text-lg" />
+            <span>{personalInfo.email}</span>
+          </motion.a>
 
-        {/* Terminal card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="terminal-window glow-border max-w-md mx-auto"
-        >
-          <div className="terminal-header">
-            <span className="terminal-dot bg-red-500" />
-            <span className="terminal-dot bg-yellow-500" />
-            <span className="terminal-dot bg-green-500" />
-            <span className="terminal-title">contact.sh</span>
-          </div>
-          <div className="terminal-body text-left space-y-3">
-            <p>
-              <span className="text-gray-500">$</span>{' '}
-              <span className="text-primary">echo</span>{' '}
-              <span className="text-gray-300">$EMAIL</span>
-            </p>
-            <p className="text-secondary pl-4">{personalInfo.email}</p>
-
-            <p>
-              <span className="text-gray-500">$</span>{' '}
-              <span className="text-primary">echo</span>{' '}
-              <span className="text-gray-300">$PHONE</span>
-            </p>
-            <p className="text-secondary pl-4">{personalInfo.phone}</p>
-
-            <p>
-              <span className="text-gray-500">$</span>{' '}
-              <span className="text-primary">echo</span>{' '}
-              <span className="text-gray-300">"Let's connect!"</span>
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Social links */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex justify-center gap-6 mt-10"
-        >
-          {socialLinks.map((link) => {
-            const Icon = link.icon;
-            return (
-              <motion.a
-                key={link.name}
-                href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.15, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-                className={`w-12 h-12 rounded-lg bg-dark-700 border border-dark-600 flex items-center justify-center text-gray-400 ${link.color} transition-colors`}
-                title={link.name}
-              >
-                <Icon size={20} />
-              </motion.a>
-            );
-          })}
+          {/* Social links */}
+          <motion.div variants={fadeInUp} className="flex items-center justify-center gap-4">
+            {socialLinks.map((link, i) => {
+              const Icon = link.icon;
+              return (
+                <motion.a
+                  key={i}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{
+                    scale: 1.15,
+                    borderColor: 'rgba(0, 240, 255, 0.4)',
+                    boxShadow: '0 0 15px rgba(0, 240, 255, 0.15)',
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-800/50 border border-navy-600/30 text-slate-400 hover:text-cyan-300 transition-colors duration-300 font-mono text-sm"
+                >
+                  <Icon className="text-base" />
+                  {link.label}
+                </motion.a>
+              );
+            })}
+          </motion.div>
         </motion.div>
       </div>
     </section>
